@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Rahul Mehta",
+    "email": "Rahul@BrightHomes.com ",
+    "company": "Bright Homes Realty",
+    "budget": "$2,000",
+    "message": "We get 100+ property enquiries a week and need automated follow-ups. Can we start this month?"
+  },
+  {
+    "name": "Sarah Collins",
+    "email": "sarah.collins@harborviewestates.com",
+    "company": "Harborview Estates",
+    "budget": "$3,500",
+    "message": "Our agents miss leads from Zillow and our website every weekend. We need instant replies and lead routing to the right agent. Looking to launch within 2 weeks."
+  },
+  {
+    "name": "Arjun Nair",
+    "email": "arjun@skylinepropertiesdubai.ae",
+    "company": "Skyline Properties Dubai",
+    "budget": "$5,000",
+    "message": "We run ads for off-plan projects and get 300 leads a month. Need WhatsApp follow-up and CRM sync ASAP. Decision maker here, ready to sign this week."
+  },
+  {
+    "name": "Priya Shah",
+    "email": "priya.shah@urbannest.in",
+    "company": "UrbanNest Realty",
+    "budget": "not sure yet",
+    "message": "We're exploring ways to automate our lead follow-ups. Can you share what's possible and rough pricing?"
+  },
+  {
+    "name": "David Miller",
+    "email": "dmiller@millerhomesgroup.com",
+    "company": "Miller Homes Group",
+    "budget": "",
+    "message": "Might be interested in automation next quarter once our new office opens. Send me some info."
+  },
+  {
+    "name": "Fatima Khan",
+    "email": "fatima.k@crescentrealty.co.uk",
+    "company": "Crescent Realty",
+    "budget": "£500-£1,000",
+    "message": "Our team is small and we're comparing a few tools. Interested in a demo but no rush."
+  },
+  {
+    "name": "Rohan Verma",
+    "email": "rohan.verma@example.com",
+    "company": "",
+    "budget": "",
+    "message": "Hi, I'm a student learning automation. Can you teach me how you built this?"
+  },
+  {
+    "name": "Emily Clark",
+    "email": "emily.clark@example.net",
+    "company": "",
+    "budget": "",
+    "message": "I'm looking for a job as a real estate assistant. Are you hiring?"
+  },
+  {
+    "name": "Rahul Mehta",
+    "email": " RAHUL@brighthomes.com",
+    "company": "Bright Homes Realty",
+    "budget": "$2,500",
+    "message": "Following up on my earlier enquiry. We've increased our budget and want to move forward quickly."
+  },
+  {
+    "name": "SEO Promo",
+    "email": "deals@cheapseo-promo.net",
+    "company": "Cheap SEO Promo",
+    "budget": "",
+    "message": "Get 1000 backlinks and top SEO services for your website at the lowest price!"
+  }
+]

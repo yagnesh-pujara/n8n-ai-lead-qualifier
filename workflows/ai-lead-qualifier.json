@@ -1,0 +1,840 @@
+{
+  "name": "AI Lead Qualifier",
+  "nodes": [
+    {
+      "parameters": {
+        "model": "openrouter/free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [904, 392],
+      "id": "4c72307c-2a06-4a31-9b60-09e9f75a94ce",
+      "name": "Chat Model",
+      "credentials": {}
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"score\": 85,\n  \"category\": \"hot\",\n  \"reason\": \"Clear need, budget stated, wants to start this month\",\n  \"suggested_reply\": \"Hi Rahul, thanks for reaching out...\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [1032, 392],
+      "id": "80a529e4-b87c-4408-9f8a-82165cbcdb37",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=🔥 HOT LEAD ({{ $json.score }}/100) 👤 {{ $json.name }} - {{ $json.company }} 📧 {{ $json.email }} 💰 Budget: {{ $json.budget }} 💬 {{ $json.message }}  🧠 Why: {{ $json.reason }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1920, -16],
+      "id": "f96f1e02-d713-4111-9f56-9cba0c74dd2d",
+      "name": "Alert Sales (Hot)",
+      "webhookId": "48ecfc37-5f38-4d6c-b1ed-6d28115bd973",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=🟡 WARM LEAD ({{ $json.score }}/100) 👤 {{ $json.name }} - {{ $json.company }} 📧 {{ $json.email }} 💰 Budget: {{ $json.budget }} 💬 {{ $json.message }}  🧠 Why: {{ $json.reason }} 📌 Action: Add to nurture list, follow up within 3 days",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1920, 176],
+      "id": "656254eb-e29d-42bd-b40b-722c209dfd5c",
+      "name": "Alert Sales (Warm)",
+      "webhookId": "f1840916-015b-4a71-8c77-c22b485f29ce",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=🔵 COLD LEAD ({{ $json.score }}/100) 👤 {{ $json.name }} - {{ $json.company }} 📧 {{ $json.email }}  🧠 Why: {{ $json.reason }} 📌 Action: No follow-up needed, logged for records",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1920, 368],
+      "id": "19cdb600-9ce1-42f7-8ab3-0a083553456d",
+      "name": "Alert Sales (Cold)",
+      "webhookId": "dcd1101b-c459-4f92-bcd1-6f66b1d7d273",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2f06f479-6210-4f17-9631-6c097bb26546",
+              "name": "name",
+              "value": "={{ $('Is Valid Lead?').item.json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "f849d6f1-a3b9-4097-b725-839682b52a83",
+              "name": "email",
+              "value": "={{ $('Is Valid Lead?').item.json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "4f8af6a1-5513-4da1-b93e-9913bb3d35e6",
+              "name": "company",
+              "value": "={{ $('Is Valid Lead?').item.json.company }}",
+              "type": "string"
+            },
+            {
+              "id": "04f69eb6-856d-4e54-a227-b49616873231",
+              "name": "budget",
+              "value": "={{ $('Is Valid Lead?').item.json.budget }}",
+              "type": "string"
+            },
+            {
+              "id": "bed16502-8819-4140-bded-19cc8be6db7c",
+              "name": "message",
+              "value": "={{ $('Is Valid Lead?').item.json.message }}",
+              "type": "string"
+            },
+            {
+              "id": "58161160-4cad-4dfd-950b-3d5c51c3d46a",
+              "name": "received_at",
+              "value": "={{ $('Is Valid Lead?').item.json.received_at }}",
+              "type": "string"
+            },
+            {
+              "id": "e471af58-d348-4314-b67b-0b2d97a40b80",
+              "name": "score",
+              "value": "={{ $json.output.score }}",
+              "type": "number"
+            },
+            {
+              "id": "3e7c7fee-d49e-4f6c-b219-aa2fb1cc3491",
+              "name": "category",
+              "value": "={{ $json.output.category }}",
+              "type": "string"
+            },
+            {
+              "id": "651e847f-8e76-4d6c-82fb-b9a880e48806",
+              "name": "reason",
+              "value": "={{ $json.output.reason }}",
+              "type": "string"
+            },
+            {
+              "id": "17e7d95f-4936-4497-9c69-edc6d1f666cd",
+              "name": "suggested_reply",
+              "value": "={{ $json.output.suggested_reply }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [1248, 272],
+      "id": "d9b920de-ae74-4109-98cf-c20d79446e64",
+      "name": "Combine Lead + Score"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "hot",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "d56a3c9b-90f4-4853-9cf2-d59ebc3b7efb"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "7914192a-22b2-4cd4-b22c-4588168f41a5",
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "warm",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "c5d768b1-bb27-4d88-bf49-7d947181eede",
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "cold",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [1696, 240],
+      "id": "2cfd5f38-def1-448e-9ea4-61aabad764f0",
+      "name": "Route by Category"
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "=❓UNKNOWN LEAD ({{ $json.score }}/100) 👤 {{ $json.name }} - {{ $json.company }} 📧 {{ $json.email }}  🧠 Why: {{ $json.reason }} 📌 Action: Fallback Lead",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1920, 560],
+      "id": "5604340a-dd3c-414c-b6b3-7292c64f5602",
+      "name": "Alert Unknown Category",
+      "webhookId": "2ad01273-24ba-4ddf-82d5-80ea94dd4516",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [0, 416],
+      "id": "96177aed-45fa-469c-a586-173c35da8d4e",
+      "name": "Receive Lead",
+      "webhookId": "fe18fdde-8fe8-498a-a1f6-525f886f638a"
+    },
+    {
+      "parameters": {
+        "jsCode": "const results = [];\n\nfor (const item of $input.all()) {\n  const d = item.json.body ?? item.json; // webhook data is often under body\n  const email = (d.email || '').trim().toLowerCase();\n  const message = (d.message || '').trim();\n\n  const validEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);\n  const spamWords = ['crypto', 'seo services', 'backlinks', 'casino'];\n  const isSpam = spamWords.some(w => message.toLowerCase().includes(w));\n  const tooShort = message.length < 10;\n\n  results.push({\n    json: {\n      name: (d.name || '').trim(),\n      email,\n      company: (d.company || '').trim(),\n      budget: d.budget || 'not stated',\n      message,\n      is_valid: validEmail && !isSpam && !tooShort,\n      reject_reason: !validEmail ? 'invalid_email' : isSpam ? 'spam' : tooShort ? 'too_short' : null,\n      received_at: new Date().toISOString(),\n    },\n  });\n}\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [224, 416],
+      "id": "4b8f3d04-f31b-4a56-b38e-1ce5013dbe86",
+      "name": "Clean & Validate"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b7ebd0ff-77f9-49b0-80fa-1d1ff940094c",
+              "leftValue": "={{ $json.is_valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [448, 416],
+      "id": "68615d02-78f0-4651-a11e-c682fa696a98",
+      "name": "Is Valid Lead?"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a lead qualification assistant for a real estate agency.\nAnalyse this enquiry and score it.\n\nName: {{ $json.name }}\nCompany: {{ $json.company }}\nBudget: {{ $json.budget }}\nMessage: {{ $json.message }}\n\nScoring rules:\n- Clear need + budget stated + timeline soon = hot (70-100)\n- Some interest but vague = warm (40-69)\n- Spam, students, job seekers, no real need = cold (0-39)\n\nsuggested_reply: a short, friendly, personalised reply (max 80 words), signed \"Team Bright Homes\".\n\nRules for suggested_reply:\n- Do NOT confirm prices, budgets, or delivery timelines.\n- Do NOT make promises. Thank them, show you understood their need, and invite them to a short call.",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": []
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [896, 176],
+      "id": "0da9e15c-69ac-4dca-bd39-7931cce941e0",
+      "name": "AI Score Lead",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "n8n-sheet",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": ""
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email": "={{ $('Combine Lead + Score').item.json.email }}",
+            "name": "={{ $('Combine Lead + Score').item.json.name }}",
+            "company": "={{ $('Combine Lead + Score').item.json.company }}",
+            "budget": "={{ $('Combine Lead + Score').item.json.budget }}",
+            "message": "={{ $('Combine Lead + Score').item.json.message }}",
+            "score": "={{ $('Combine Lead + Score').item.json.score }}",
+            "category": "={{ $('Combine Lead + Score').item.json.category }}",
+            "reason": "={{ $('Combine Lead + Score').item.json.reason }}",
+            "received_at": "={{ $now.setZone('Asia/Kolkata').toFormat('dd-MM-yyyy HH:mm') }}",
+            "status": "={{ { hot: 'Contact Now', warm: 'Nurture', cold: 'Not Qualified' }[$('Combine Lead + Score').item.json.category] ?? 'Needs Review' }}"
+          },
+          "matchingColumns": ["email"],
+          "schema": [
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "score",
+              "displayName": "score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "received_at",
+              "displayName": "received_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [1472, 272],
+      "id": "1107c4ab-274d-450e-988c-e34350fc46cc",
+      "name": "Save to CRM Sheet",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{ \"success\": true, \"message\": \"Thanks! We'll be in touch shortly.\" }",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [672, 272],
+      "id": "895c9927-ae82-4db1-8f52-2cf744182186",
+      "name": "Respond: Success"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"success\": false,\n  \"message\": \"Please check your details and try again.\"\n}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [672, 576],
+      "id": "4f6ad26a-0117-454f-a4df-1940516fc6f5",
+      "name": "Respond: Rejected"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "n8n-sheet",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": ""
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email": "={{ $json.email }}",
+            "name": "={{ $json.name }}",
+            "company": "={{ $json.company }}",
+            "budget": "={{ $json.budget }}",
+            "message": "={{ $json.message }}",
+            "status": "=Rejected - {{ $('Clean & Validate').item.json.reject_reason }}",
+            "received_at": "={{ $now.setZone('Asia/Kolkata').toFormat('dd-MM-yyyy HH:mm') }}",
+            "reason": "=Blocked by validation before AI scoring"
+          },
+          "matchingColumns": ["email"],
+          "schema": [
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "score",
+              "displayName": "score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "received_at",
+              "displayName": "received_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [960, 576],
+      "id": "4a775f75-6770-48c2-a291-5e27d6368f63",
+      "name": "Log Rejected Lead",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Score Lead",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Score Lead",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine Lead + Score": {
+      "main": [
+        [
+          {
+            "node": "Save to CRM Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Category": {
+      "main": [
+        [
+          {
+            "node": "Alert Sales (Hot)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert Sales (Warm)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert Sales (Cold)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert Unknown Category",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert Sales (Hot)": {
+      "main": [[]]
+    },
+    "Alert Sales (Warm)": {
+      "main": [[]]
+    },
+    "Alert Sales (Cold)": {
+      "main": [[]]
+    },
+    "Alert Unknown Category": {
+      "main": [[]]
+    },
+    "Receive Lead": {
+      "main": [
+        [
+          {
+            "node": "Clean & Validate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean & Validate": {
+      "main": [
+        [
+          {
+            "node": "Is Valid Lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Valid Lead?": {
+      "main": [
+        [
+          {
+            "node": "Respond: Success",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond: Rejected",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Score Lead": {
+      "main": [
+        [
+          {
+            "node": "Combine Lead + Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to CRM Sheet": {
+      "main": [
+        [
+          {
+            "node": "Route by Category",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond: Success": {
+      "main": [
+        [
+          {
+            "node": "AI Score Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond: Rejected": {
+      "main": [
+        [
+          {
+            "node": "Log Rejected Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "bBic21RWVpV5GQrS",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "3aeec54f-2d43-445c-ac83-ded289140dbb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "YOUR_INSTANCE_ID"
+  },
+  "nodeGroups": [],
+  "id": "7l05Wys4hGrQPUuc",
+  "tags": []
+}
